@@ -6,10 +6,8 @@ import org.bukkit.event.Listener;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
 
-import io.github.bakedlibs.dough.collections.Pair;
-import io.github.schntgaispock.gastronomicon.api.items.FoodItemStack;
+import io.github.thebusybiscuit.slimefun4.libraries.dough.collections.Pair;
 import io.github.schntgaispock.gastronomicon.core.slimefun.recipes.GastroRecipeType;
-import io.github.schntgaispock.gastronomicon.util.item.HeadTextures;
 import io.github.thebusybiscuit.slimefun4.api.items.SlimefunItem;
 import io.github.thebusybiscuit.slimefun4.api.events.SlimefunItemRegistryFinalizedEvent;
 import io.github.thebusybiscuit.slimefun4.implementation.Slimefun;
@@ -33,11 +31,9 @@ public class GastronomiconIntegrationListener implements Listener {
 
         if (item1 instanceof CulinaryGenerator cg && item2 instanceof SeedPlucker sp && gastronomiconInstalled) {
             for (SlimefunItem item : Slimefun.getRegistry().getEnabledSlimefunItems()) {
-                if (item.getItem() instanceof FoodItemStack food && !food.getTexture().equals(HeadTextures.NONE)
-                        && !item.getId().contains("GN_PERFECT")) {
-                    cg.registerFuel(food, food.getHunger() * 4);
-                    PicnicBasket.registerFood(food, new Pair<>(food.getHunger(), (float) food.getSaturation()));
-                }
+                // Gastronomicon food as Culinary Generator fuel and Picnic Basket food is not ported: it relied on
+                // Gastronomicon's FoodItemStack being the item stack of a Slimefun item, which this Slimefun version no
+                // longer allows. The Seed Plucker recipes below still work.
 
                 if (item.getRecipeType() == GastroRecipeType.HARVEST) {
                     sp.registerRecipe(new MachineRecipe(10, new ItemStack[] { item.getRecipeOutput() },
