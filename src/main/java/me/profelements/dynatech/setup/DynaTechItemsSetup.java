@@ -3,6 +3,7 @@ package me.profelements.dynatech.setup;
 import io.github.mooy1.infinityexpansion.items.mobdata.MobData;
 import io.github.mooy1.infinityexpansion.items.mobdata.MobDataCard;
 import io.github.mooy1.infinityexpansion.items.mobdata.MobDataTier;
+import io.github.thebusybiscuit.slimefun4.implementation.Slimefun;
 import io.github.thebusybiscuit.slimefun4.api.SlimefunAddon;
 import io.github.thebusybiscuit.slimefun4.api.items.SlimefunItem;
 import io.github.thebusybiscuit.slimefun4.api.items.SlimefunItemStack;
@@ -149,6 +150,9 @@ public class DynaTechItemsSetup {
                 Recipes.ELECTRICAL_STIMULATOR.getRecipeType(),
                 Recipes.ELECTRICAL_STIMULATOR.getInput()).register(plugin);
 
+        // The Angel Gem (survival flight) is off by default; set ANGEL_GEM.enabled to true in Slimefun's Items.yml to allow it.
+        // This only sets the default: register() keeps a value that is already in Items.yml.
+        Slimefun.getItemCfg().setDefaultValue(Items.ANGEL_GEM.stack().getItemId() + ".enabled", false);
         new AngelGem(ItemGroups.TOOLS, Items.ANGEL_GEM.stack(), Recipes.ANGEL_GEM.getRecipeType(),
                 Recipes.ANGEL_GEM.getInput()).register(plugin);
 

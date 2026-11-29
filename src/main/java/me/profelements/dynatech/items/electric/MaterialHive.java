@@ -135,9 +135,9 @@ public class MaterialHive extends AbstractElectricMachine implements Radioactive
 
         materialsAllowed.add("IRON_INGOT");
         materialsAllowed.add("GOLD_INGOT");
-        materialsAllowed.add("NETHERITE_INGOT");
+        // NETHERITE_INGOT and EMERALD are left out on purpose (economy balance): the hive and its Mineralized Apiaries
+        // would copy them forever. Add them back in Items.yml (MATERIAL_HIVE.vanilla-items-accepted) to allow them.
         materialsAllowed.add("DIAMOND");
-        materialsAllowed.add("EMERALD");
         materialsAllowed.add("LAPIS_LAZULI");
         materialsAllowed.add("QUARTZ");
         materialsAllowed.add("REDSTONE");
